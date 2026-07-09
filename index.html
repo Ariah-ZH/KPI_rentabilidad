@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kpis de Rentabilidad ZH · Comité de Consejo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Spectral:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E2438; --navy:#13314F; --steel:#2F5E8C; --steel-soft:#5E86B0;
+  --paper:#FFFFFF; --bg:#F4F6F9; --line:#E3E7ED; --muted:#697482; --stone:#EFEBE3;
+  --verde:#1E9E6A; --amarillo:#D2961A; --rojo:#CF4444; --pend:#94A0AC;
+  --verde-bg:#E7F4EC; --amarillo-bg:#FAF0D8; --rojo-bg:#FAE7E7; --pend-bg:#ECF0F3;
+  --shadow:0 1px 2px rgba(14,36,56,.05),0 6px 20px rgba(14,36,56,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:14px}
+.eyebrow{font-family:'Inter';font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+.serif{font-family:'Spectral',Georgia,serif}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--steel);outline-offset:1px}
+
+header{background:linear-gradient(180deg,#0E2438 0%,#15304C 100%);color:#fff;padding:18px 26px 0}
+.masthead{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.monogram{width:46px;height:46px;border:1.5px solid rgba(255,255,255,.55);display:grid;place-items:center;border-radius:9px;flex:0 0 auto}
+.monogram b{font-family:'Spectral';font-weight:700;font-size:21px;letter-spacing:-1px}
+.mast-titles{flex:1;min-width:200px}
+.mast-titles .kicker{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8FB1D6}
+.mast-titles h1{font-family:'Spectral';font-weight:700;font-size:23px;letter-spacing:-.01em;line-height:1.1}
+.mast-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.period-pill{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px}
+.period-pill label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9DBAD8}
+.period-pill input{background:transparent;border:none;color:#fff;font-weight:700;width:78px;font-size:13px}
+#periodSel{background:transparent;border:none;color:#fff;font-weight:700;font-size:13px;max-width:160px;cursor:pointer}
+#periodSel option{color:#0E2438}
+.pbtn:disabled,.pbtn[disabled]{opacity:.4;cursor:not-allowed}
+.pbtn[disabled]:hover{background:#fff}
+.padmin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.padmin-row:last-child{border-bottom:none}
+.padmin-row .pi{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.hist-banner{background:var(--amarillo-bg);border:1px solid #EAD6A0;color:#8A6206;border-radius:10px;padding:9px 14px;font-size:12.5px;font-weight:600;margin-bottom:14px;display:none;align-items:center;gap:9px}
+.hist-banner.show{display:flex}
+.tbtn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.20);color:#E7EFF7;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:600;transition:background .15s}
+.tbtn:hover{background:rgba(255,255,255,.18)}
+.tbtn.danger:hover{background:rgba(207,68,68,.55);border-color:rgba(207,68,68,.6)}
+nav.tabs{max-width:1280px;margin:14px auto 0;display:flex;gap:2px}
+nav.tabs button{color:#A9C2DC;font-weight:600;font-size:13.5px;padding:11px 18px;border-radius:9px 9px 0 0;transition:color .15s}
+nav.tabs button:hover{color:#fff}
+nav.tabs button.active{color:#0E2438;background:var(--bg)}
+
+main{max-width:1280px;margin:0 auto;padding:24px 26px 60px}
+.view{display:none;animation:fade .25s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 0 14px}
+.sec-head:first-child{margin-top:4px}
+.sec-head h2{font-family:'Spectral';font-weight:600;font-size:18px}
+.sec-head .note{font-size:12px;color:var(--muted)}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:15px 16px;box-shadow:var(--shadow)}
+.tile .lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tile .val{font-family:'Spectral';font-weight:700;font-size:30px;line-height:1.1;margin-top:4px}
+.tile .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.sem-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.sem-tile{border-radius:13px;padding:14px 16px;border:1px solid transparent;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.sem-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.sem-tile .val{font-family:'Spectral';font-weight:700;font-size:28px}
+.sem-tile .lbl{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sem-verde{background:var(--verde-bg);border-color:#BfE6D0;color:#0F5F3F}.sem-verde .dot{background:var(--verde)}
+.sem-amarillo{background:var(--amarillo-bg);border-color:#EAD6A0;color:#8A6206}.sem-amarillo .dot{background:var(--amarillo)}
+.sem-rojo{background:var(--rojo-bg);border-color:#EFC4C4;color:#9A2D2D}.sem-rojo .dot{background:var(--rojo)}
+.sem-pend{background:var(--pend-bg);border-color:#D6DCE2;color:#54616E}.sem-pend .dot{background:var(--pend)}
+
+.rail-wrap{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px 18px;box-shadow:var(--shadow)}
+.rail{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--pend-bg)}
+.rail span{display:block;height:100%;transition:width .5s ease}
+.rail .v{background:var(--verde)}.rail .a{background:var(--amarillo)}.rail .r{background:var(--rojo)}.rail .p{background:var(--pend)}
+.rail-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:11px;font-size:11.5px;color:var(--muted)}
+.rail-legend span{display:inline-flex;align-items:center;gap:6px}
+
+.hold-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.hold-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);transition:transform .12s}
+.hold-card:hover{transform:translateY(-2px)}
+.hold-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hold-top h3{font-family:'Spectral';font-weight:600;font-size:16px}
+.hold-top .cnt{font-size:11.5px;color:var(--muted)}
+.gauge{font-family:'Spectral';font-weight:700;font-size:26px;line-height:1;text-align:right}
+.gauge small{font-size:11px;font-weight:600;color:var(--muted);font-family:'Inter';display:block;text-transform:uppercase;letter-spacing:.04em}
+.hold-rail{margin-top:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.b-verde{background:var(--verde-bg);color:#0F5F3F}.b-amarillo{background:var(--amarillo-bg);color:#8A6206}
+.b-rojo{background:var(--rojo-bg);color:#9A2D2D}.b-pend{background:var(--pend-bg);color:#54616E}
+
+.utable{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}
+.utable th{background:#F8FAFC;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+.utable td{padding:11px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.utable tr:last-child td{border-bottom:none}
+.utable td.num,.utable th.num{text-align:center}
+.mini-rail{width:120px;height:9px;border-radius:6px;overflow:hidden;display:flex;background:var(--pend-bg)}
+.mini-rail span{height:100%}
+
+.attn{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}
+.attn-row{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.attn-row:last-child{border-bottom:none}
+.attn-row .stripe{width:5px;height:34px;border-radius:3px}
+.attn-meta{font-size:11.5px;color:var(--muted)}
+.attn-meta b{color:var(--ink);font-weight:600}
+.attn-right{text-align:right;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:13px 15px;box-shadow:var(--shadow);margin-bottom:14px}
+.filters select,.filters input[type=text]{border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:#fff}
+.filters input[type=text]{flex:1;min-width:160px}
+.chip{font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.chip.on.cv{background:var(--verde-bg);color:#0F5F3F;border-color:#BfE6D0}
+.chip.on.ca{background:var(--amarillo-bg);color:#8A6206;border-color:#EAD6A0}
+.chip.on.cr{background:var(--rojo-bg);color:#9A2D2D;border-color:#EFC4C4}
+.chip.on.cp{background:var(--pend-bg);color:#54616E;border-color:#D6DCE2}
+.add-bar{display:flex;justify-content:flex-end;margin-bottom:16px}
+.add-btn{background:var(--navy);color:#fff;border-radius:9px;padding:9px 16px;font-weight:600;font-size:13px;display:inline-flex;gap:7px;align-items:center;transition:background .15s}
+.add-btn:hover{background:#0E2438}
+
+.group-head{display:flex;align-items:center;gap:10px;margin:24px 0 12px}
+.group-head .gline{height:1px;background:var(--line);flex:1}
+.group-head h3{font-family:'Spectral';font-weight:600;font-size:15px}
+.group-head .gcount{font-size:11px;color:var(--muted)}
+
+.kpi{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--pend);border-radius:12px;padding:15px 17px;margin-bottom:12px;box-shadow:var(--shadow)}
+.kpi.k-verde{border-left-color:var(--verde)}.kpi.k-amarillo{border-left-color:var(--amarillo)}
+.kpi.k-rojo{border-left-color:var(--rojo)}.kpi.k-pend{border-left-color:var(--pend)}
+.kpi.editing{border-left-color:var(--steel);background:#FBFCFE}
+.kpi-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kpi-head .who{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--steel)}
+.kpi-head h4{font-size:15px;font-weight:700;margin-top:1px}
+.kpi-head .formula{font-size:12px;color:var(--muted);margin-top:3px}
+.kpi-head .hr{display:flex;gap:8px;align-items:center}
+.icon-btn{font-size:12px;font-weight:600;color:var(--steel);border:1px solid var(--line);border-radius:8px;padding:6px 11px;background:#fff;transition:background .15s}
+.icon-btn:hover{background:#F1F5FA}
+.kpi-refs{display:flex;gap:18px;flex-wrap:wrap;margin-top:9px;font-size:11.5px;color:var(--muted)}
+.kpi-refs b{color:var(--ink);font-weight:600}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:14px}
+.field label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.field input,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#FCFDFE}
+.field input.in-meta,.field input.in-res{background:#FFFBEF;border-color:#EAD9A8}
+.kpi-foot{display:flex;align-items:center;gap:16px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line);flex-wrap:wrap}
+.meter{flex:1;min-width:180px}
+.meter-bar{position:relative;height:11px;border-radius:7px;background:var(--pend-bg);overflow:hidden}
+.meter-bar i{display:block;height:100%;border-radius:7px;transition:width .45s ease}
+.meter-bar .goal{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--navy);opacity:.55}
+.meter-num{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px}
+.meter-num b{font-family:'Spectral';font-size:15px;color:var(--ink)}
+.ov{display:flex;align-items:center;gap:7px}
+.ov label{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ov select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;font-size:12px}
+.ovflag{font-size:10px;color:var(--steel);font-weight:700}
+
+/* edit panel */
+.kpi-edit{margin-top:15px;padding-top:15px;border-top:1px dashed var(--steel-soft)}
+.kpi-edit .eyebrow{display:block;margin-bottom:12px}
+.erow{margin-bottom:11px}
+.kpi-edit label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.kpi-edit input,.kpi-edit select,.kpi-edit textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font-size:13px}
+.kpi-edit textarea{resize:vertical;min-height:42px;line-height:1.4}
+.edit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:11px}
+.ep-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.btn-save{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:8px;padding:9px 16px;font-weight:600;font-size:13px}
+.btn-save:hover{background:#0E2438}
+.btn-del{color:#9A2D2D;border:1px solid #EFC4C4;background:#fff;border-radius:8px;padding:9px 16px;font-weight:600;font-size:13px}
+.btn-del:hover{background:var(--rojo-bg)}
+.btn-cancel{color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 16px;font-weight:600;font-size:13px}
+.btn-cancel:hover{background:#F3F6FA}
+
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px;max-width:760px}
+.pcard h3{font-family:'Spectral';font-weight:600;font-size:16px;margin-bottom:4px}
+.pcard p.d{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.prow{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.prow label{font-size:13px;font-weight:600;min-width:200px}
+.prow input{border:1px solid var(--line);border-radius:8px;padding:8px 11px;width:130px;background:#FFFBEF;border-color:#EAD9A8}
+.pbtns{display:flex;gap:10px;flex-wrap:wrap}
+.pbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 15px;font-size:13px;font-weight:600;color:var(--ink);transition:background .15s}
+.pbtn:hover{background:#F3F6FA}
+.pbtn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pbtn.primary:hover{background:#0E2438}
+.pbtn.warn{color:#9A2D2D;border-color:#EFC4C4}.pbtn.warn:hover{background:var(--rojo-bg)}
+.legend-line{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#3A4654;margin-bottom:8px}
+.saved{font-size:11.5px;color:var(--muted)}
+.dgm-step{display:flex;gap:11px;font-size:12.5px;color:#3A4654;margin-bottom:9px}
+.dgm-step b{color:var(--ink)}
+.stepno{flex:0 0 22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+
+footer{max-width:1280px;margin:0 auto;padding:18px 26px 40px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(max-width:880px){
+  .tiles,.sem-tiles{grid-template-columns:repeat(2,1fr)}
+  .hold-grid{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .edit-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:540px){
+  .tiles,.sem-tiles,.kpi-grid,.edit-grid{grid-template-columns:1fr}
+  main{padding:18px 16px 50px}
+  header{padding:16px 16px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+</style>
+<style>
+.estr-holding{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.estr-hhead{display:flex;align-items:center;gap:10px;padding:13px 16px;background:#F8FAFC;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.estr-hhead input{font-family:'Spectral';font-weight:600;font-size:15px;border:1px solid transparent;background:transparent;border-radius:6px;padding:5px 7px;color:var(--ink);min-width:170px}
+.estr-hhead input:hover,.estr-hhead input:focus{border-color:var(--line);background:#fff}
+.estr-unit{padding:12px 16px;border-bottom:1px solid var(--line)}
+.estr-unit:last-child{border-bottom:none}
+.estr-urow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.estr-urow input.uname{font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:#fff;flex:1;max-width:300px}
+.estr-deps{margin:10px 0 4px 14px;border-left:2px solid var(--line);padding-left:14px}
+.estr-drow{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.estr-drow input.dname{font-size:13px;border:1px solid var(--line);border-radius:7px;padding:6px 9px;background:#fff;flex:1;max-width:280px}
+.estr-count{font-size:11px;font-weight:700;color:var(--muted);background:var(--pend-bg);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.estr-count.full{background:var(--verde-bg);color:#0F5F3F}
+.mini-btn{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:7px;padding:6px 10px;background:#fff;color:var(--steel)}
+.mini-btn:hover{background:#F1F5FA}.mini-btn:disabled{opacity:.4;cursor:not-allowed}
+.mini-btn.x{color:#9A2D2D;border-color:#EFC4C4}.mini-btn.x:hover{background:var(--rojo-bg)}
+.add-link{font-size:12.5px;font-weight:600;color:var(--steel);background:none;border:1px dashed var(--steel-soft);border-radius:7px;padding:7px 12px;margin-top:6px}
+.add-link:hover{background:#F1F5FA}
+.unit-head{display:flex;align-items:baseline;gap:10px;margin:20px 0 6px}
+.unit-head h4{font-family:'Spectral';font-weight:600;font-size:15px}
+.unit-head .ucount{font-size:11px;color:var(--muted)}
+.dept-head{display:flex;align-items:center;gap:10px;margin:14px 0 10px;flex-wrap:wrap}
+.dept-head h5{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--steel)}
+.dept-head .gline{height:1px;background:var(--line);flex:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="masthead">
+    <div class="monogram"><b>ZH</b></div>
+    <div class="mast-titles">
+      <div class="kicker">Comité de Consejo · Zirdok Holdings</div>
+      <h1>Kpis de Rentabilidad ZH</h1>
+    </div>
+    <div class="mast-tools">
+      <div class="period-pill"><label>Periodo</label><select id="periodSel" aria-label="Periodo activo"></select></div>
+      <button class="tbtn" id="btnNewPeriod">+ Periodo</button>
+      <button class="tbtn" id="btnExport">Exportar</button>
+      <button class="tbtn" id="btnImport">Importar</button>
+      <input type="file" id="fileImport" accept="application/json" style="display:none">
+      <button class="tbtn danger" id="btnReset">Reiniciar</button>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button data-tab="tablero" class="active">Tablero</button>
+    <button data-tab="kpis">KPIs</button>
+    <button data-tab="estructura">Estructura</button>
+    <button data-tab="parametros">Parámetros</button>
+  </nav>
+</header>
+
+<main>
+  <section class="view active" id="view-tablero">
+    <div class="hist-banner" id="histBanner"></div>
+    <div class="sec-head"><h2>Panorama del trimestre</h2><span class="note" id="evalNote"></span></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="sem-tiles" id="semTiles"></div>
+    <div class="sec-head"><h2>Distribución de cumplimiento</h2></div>
+    <div class="rail-wrap">
+      <div class="rail" id="overallRail"></div>
+      <div class="rail-legend">
+        <span><i class="dot" style="background:var(--verde)"></i>Verde</span>
+        <span><i class="dot" style="background:var(--amarillo)"></i>Amarillo</span>
+        <span><i class="dot" style="background:var(--rojo)"></i>Rojo</span>
+        <span><i class="dot" style="background:var(--pend)"></i>Pendiente</span>
+      </div>
+    </div>
+    <div class="sec-head"><h2>Por holding</h2></div>
+    <div class="hold-grid" id="holdGrid"></div>
+    <div class="sec-head"><h2>Por empresa</h2></div>
+    <table class="utable" id="uniTable"><thead><tr>
+      <th>Empresa</th><th>Holding</th><th class="num">KPIs</th><th>Distribución</th><th class="num">Cumpl.</th><th class="num">Semáforo</th>
+    </tr></thead><tbody></tbody></table>
+    <div class="sec-head"><h2>Atención requerida</h2><span class="note">Rojos y metas sin resultado capturado</span></div>
+    <div class="attn" id="attn"></div>
+  </section>
+
+  <section class="view" id="view-kpis">
+    <div class="filters">
+      <select id="fHolding"><option value="">Todos los holdings</option></select>
+      <select id="fUnidad"><option value="">Todas las empresas</option></select>
+      <select id="fDepto"><option value="">Todos los departamentos</option></select>
+      <input type="text" id="fSearch" placeholder="Buscar indicador o responsable…">
+      <button class="chip cv" data-sem="verde">Verde</button>
+      <button class="chip ca" data-sem="amarillo">Amarillo</button>
+      <button class="chip cr" data-sem="rojo">Rojo</button>
+      <button class="chip cp" data-sem="pendiente">Pendiente</button>
+    </div>
+    <div id="kpiList"></div>
+  </section>
+
+  <section class="view" id="view-estructura">
+    <div class="sec-head"><h2>Estructura de medición</h2><span class="note">Holdings · empresas · departamentos · hasta 5 indicadores por departamento</span></div>
+    <div id="estrList"></div>
+    <button class="add-link" id="btnAddHolding" style="margin-top:4px">+ Agregar holding</button>
+  </section>
+
+  <section class="view" id="view-parametros">
+    <div class="pcard">
+      <h3>Periodos</h3>
+      <p class="d">Cada periodo es un tablero independiente con sus propias metas, resultados, estructura y umbrales. Usa “+ Periodo” arriba para crear uno nuevo y el selector para regresar a ver periodos anteriores.</p>
+      <div class="prow"><label>Nombre del periodo activo</label><input id="periodName" type="text" style="width:200px"></div>
+      <div id="periodsAdmin" style="margin-top:6px"></div>
+    </div>
+    <div class="pcard">
+      <h3>Umbrales de evaluación</h3>
+      <p class="d">El semáforo se calcula con el porcentaje de cumplimiento contra estos umbrales. Aplican al periodo activo.</p>
+      <div class="prow"><label>Umbral Verde (mínimo)</label><input id="uvInput" type="number" min="0" max="200" step="1"> <span>%</span></div>
+      <div class="prow"><label>Umbral Amarillo (mínimo)</label><input id="uaInput" type="number" min="0" max="200" step="1"> <span>%</span></div>
+      <p class="d">Por debajo del umbral amarillo el semáforo es Rojo. Sin meta o sin resultado el indicador queda Pendiente.</p>
+    </div>
+    <div class="pcard">
+      <h3>Estructura y métricas</h3>
+      <p class="d">En la pestaña Estructura agregas o quitas empresas y departamentos. En la pestaña KPIs cada departamento admite hasta 5 indicadores; con el botón Editar de cada indicador cambias su nombre, definición o fórmula, tipo de métrica, unidad, dirección, línea base, objetivo y a qué departamento pertenece. Mantén 5 indicadores precisos por departamento para una lectura clara del Consejo.</p>
+    </div>
+    <div class="pcard">
+      <h3>Lógica del semáforo</h3>
+      <div class="legend-line"><span class="badge b-verde">Verde</span><span>Cumplimiento ≥ umbral verde.</span></div>
+      <div class="legend-line"><span class="badge b-amarillo">Amarillo</span><span>Cumplimiento entre umbral amarillo y verde.</span></div>
+      <div class="legend-line"><span class="badge b-rojo">Rojo</span><span>Cumplimiento por debajo del umbral amarillo.</span></div>
+      <div class="legend-line"><span class="badge b-pend">Pendiente</span><span>Falta meta o falta resultado.</span></div>
+      <p class="d" style="margin-top:10px">Cumplimiento = Resultado / Meta para indicadores de “mayor mejor”; = Meta / Resultado para “menor mejor”. Captura Meta y Resultado en la misma unidad por indicador.</p>
+    </div>
+    <div class="pcard">
+      <h3>Respaldo de datos</h3>
+      <p class="d">La información se guarda en este navegador. Exporta para respaldar o compartir, e importa para restaurar.</p>
+      <div class="pbtns">
+        <button class="pbtn primary" id="btnExport2">Exportar respaldo (JSON)</button>
+        <button class="pbtn" id="btnImport2">Importar respaldo</button>
+        <button class="pbtn warn" id="btnReset2">Restaurar valores de fábrica</button>
+      </div>
+      <p class="saved" id="savedAt" style="margin-top:12px"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Zirdok Holdings · Uso interno y confidencial</span>
+  <span>Marco de rentabilidad por unidad · Tres capas</span>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORE_KEY='zh_rentabilidad_v1';
+const DEFAULTS={periodo:'Q3 2026',uv:95,ua:80};
+const TIPOS=['Porcentaje','Cociente / Razón','Monto (MXN)','Número','Múltiplo (x)','Días','Índice / Escala'];
+const SEM_LABEL={verde:'Verde',amarillo:'Amarillo',rojo:'Rojo',pendiente:'Pendiente'};
+const SEM_COLOR={verde:'var(--verde)',amarillo:'var(--amarillo)',rojo:'var(--rojo)',pendiente:'var(--pend)'};
+const H1_OPTS=[['','—'],['verde','Verde'],['amarillo','Amarillo'],['rojo','Rojo'],['verde-amarillo','Verde-amarillo'],['amarillo-verde','Amarillo-verde']];
+
+function uid(p){return p+'-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function inferTipo(um){um=(um||'').toLowerCase();if(um.includes('%'))return 'Porcentaje';if(um==='x')return 'Múltiplo (x)';if(um.includes('mxn')||um.includes('$'))return 'Monto (MXN)';if(um.includes('día')||um.includes('dia'))return 'Días';return 'Número';}
+function safeParse(s){try{return s?JSON.parse(s):null;}catch(e){return null;}}
+
+function buildSeed(){
+  const holdings=['Grupo Batia','Servicia','Altavia','Zirdok Holdings'];
+  const U=[
+    ['U-LIMP','Grupo Batia','Limpieza',12,6,'Cumplimiento de servicio / rutas de limpieza','Retención de contratos / clientes',90,80],
+    ['U-MANT','Grupo Batia','Mantenimiento',15,8,'Cumplimiento de órdenes de trabajo / SLA','Retención de contratos / clientes',90,80],
+    ['U-SEG','Grupo Batia','Seguridad',12,6,'Cobertura de turnos / posiciones cubiertas','Retención de contratos / clientes',90,80],
+    ['U-COM','Grupo Batia','Comedores',14,7,'Comensales atendidos vs contratados','Satisfacción del comensal',90,80],
+    ['U-SVC','Servicia','Servicia',18,10,'Cobertura de posiciones / servicios requeridos','Renovación de contratos / clientes',90,78],
+    ['U-RAI','Servicia','Reclutai',15,8,'Tasa de cobertura efectiva de vacantes','Renovación / recompra de clientes',85,70],
+    ['U-SUM','Altavia','Sumco',12,6,'Productividad operativa','Cumplimiento de servicio al cliente',90,80],
+    ['U-MEX','Altavia','Mexiusa',12,6,'Cumplimiento de operación / entrega','Conversión comercial',25,12],
+  ];
+  const units=[],depts=[],catalog=[],values={};let seq=0;
+  function add(deptId,n,f,dir,tipo,um,lb,ob){const id='K-'+(++seq).toString().padStart(3,'0');catalog.push({id,deptId,n,f,dir,tipo,um,lb:lb||'n/d',ob:ob||'',h1:''});values[id]={meta:'',resp:'',fecha:'',res:'',ov:'auto'};}
+  U.forEach(u=>{const uid_=u[0],h=u[1],name=u[2],um=u[3],ul=u[4],opName=u[5],cliName=u[6],clm=u[7],cll=u[8];
+    units.push({id:uid_,holding:h,name:name});
+    const c1=uid_+'-C1',c2=uid_+'-C2',c3=uid_+'-C3';
+    depts.push({id:c1,unitId:uid_,name:'Capa 1 · Rentabilidad y caja'});
+    depts.push({id:c2,unitId:uid_,name:'Capa 2 · Desempeño y cliente'});
+    depts.push({id:c3,unitId:uid_,name:'Capa 3 · Control y aseguramiento'});
+    add(c1,'Utilidad neta de la unidad','Utilidad neta / Ingreso de la unidad, ya con prorrateo de gasto corporativo','mayor','Porcentaje','%','n/d','Meta ≥'+um+'% · piso '+ul+'%');
+    add(c1,'Cartera vencida sobre cartera total','Saldo vencido >30 días / Cartera total','menor','Porcentaje','%','n/d','Meta ≤5% · límite 10%');
+    add(c1,'Contratos nuevos por arriba del margen piso','Contratos nuevos con margen ≥ piso / Contratos nuevos del periodo','mayor','Porcentaje','%','n/d','Meta ≥95% · piso 80%');
+    add(c2,opName,'Indicador operativo crítico de la unidad','mayor','Porcentaje','%','n/d','Meta ≥90% · piso 80%');
+    add(c2,cliName,'Permanencia del cliente que sostiene la rentabilidad en el tiempo','mayor','Porcentaje','%','n/d','Meta ≥'+clm+'% · piso '+cll+'%');
+    add(c3,'Concentración del cliente principal','Ingreso del cliente principal / Ingreso total de la unidad','menor','Porcentaje','%','n/d','Meta ≤30% · límite 50%');
+    add(c3,'Desviación presupuestal','Desviación absoluta del resultado vs presupuesto autorizado del periodo','menor','Porcentaje','%','n/d','Meta ≤5% · límite 10%');
+  });
+  units.push({id:'U-ZHC',holding:'Zirdok Holdings',name:'Control corporativo'});
+  const zc='D-ZHC';depts.push({id:zc,unitId:'U-ZHC',name:'Capa de control corporativo'});
+  add(zc,'Cumplimiento fiscal-laboral','Obligaciones fiscales y laborales cumplidas en tiempo / Total','mayor','Porcentaje','%','n/d','Meta 100%');
+  add(zc,'Hallazgos de auditoría sin atender','Hallazgos abiertos fuera de plazo / Total de hallazgos','menor','Porcentaje','%','n/d','Meta 0%');
+  add(zc,'Meses de caja disponibles','Caja disponible / Gasto mensual promedio','mayor','Número','meses','n/d','Meta ≥3 meses');
+  add(zc,'Unidades con sucesor identificado','Unidades con sucesor / Total de unidades','mayor','Porcentaje','%','n/d','Meta 100%');
+  return {holdings,units,depts,catalog,values};
+}
+
+function ensureRel(p){
+  p=p||{};
+  p.id=p.id||uid('P');p.name=p.name||DEFAULTS.periodo;p.createdAt=p.createdAt||new Date().toISOString();
+  if(typeof p.uv!=='number')p.uv=DEFAULTS.uv;if(typeof p.ua!=='number')p.ua=DEFAULTS.ua;
+  if(!Array.isArray(p.holdings))p.holdings=[];
+  if(!Array.isArray(p.units))p.units=[];
+  if(!Array.isArray(p.depts))p.depts=[];
+  if(!Array.isArray(p.catalog))p.catalog=[];
+  if(!p.values||typeof p.values!=='object')p.values={};
+  if(!p.units.length){const s=buildSeed();p.holdings=s.holdings;p.units=s.units;p.depts=s.depts;p.catalog=s.catalog;p.values=s.values;return p;}
+  p.units.forEach(u=>{u.id=u.id||uid('U');u.name=u.name||'Empresa';u.holding=u.holding||(p.holdings[0]||'Grupo Batia');if(!p.holdings.includes(u.holding))p.holdings.push(u.holding);});
+  const uids=p.units.map(u=>u.id);
+  p.depts=p.depts.filter(d=>d&&d.unitId&&uids.includes(d.unitId));
+  p.depts.forEach(d=>{d.id=d.id||uid('D');d.name=d.name||'Departamento';});
+  const dids=p.depts.map(d=>d.id);
+  p.catalog=p.catalog.filter(k=>k&&k.deptId&&dids.includes(k.deptId));
+  p.catalog.forEach(k=>{k.id=k.id||uid('K');if(!k.dir)k.dir='mayor';if(k.um===undefined)k.um='';if(!k.tipo)k.tipo=inferTipo(k.um);
+    if(!k.n)k.n='Indicador';if(k.f===undefined)k.f='';if(k.lb===undefined)k.lb='';if(k.ob===undefined)k.ob='';if(k.h1===undefined)k.h1='';});
+  const kids=p.catalog.map(k=>k.id);
+  kids.forEach(id=>{const v=p.values[id]||{};p.values[id]={meta:v.meta||'',resp:v.resp||'',fecha:v.fecha||'',res:v.res||'',ov:v.ov||'auto'};});
+  Object.keys(p.values).forEach(id=>{if(!kids.includes(id))delete p.values[id];});
+  return p;
+}
+function flatToRel(p){
+  const holdings=[],units=[],depts=[],catalog=[],values=p.values||{};const uK={},dK={};
+  (p.catalog||[]).forEach(c=>{const h=c.h||'Sin asignar',un=c.u||'Sin asignar',dn=c.d||'Dirección';
+    if(!holdings.includes(h))holdings.push(h);
+    const uk=h+'¦'+un;if(!uK[uk]){uK[uk]={id:uid('U'),holding:h,name:un};units.push(uK[uk]);}
+    const dk=uK[uk].id+'¦'+dn;if(!dK[dk]){dK[dk]={id:uid('D'),unitId:uK[uk].id,name:dn};depts.push(dK[dk]);}
+    catalog.push({id:c.id||uid('K'),deptId:dK[dk].id,n:c.n||'Indicador',f:c.f||'',dir:c.dir||'mayor',tipo:c.tipo||inferTipo(c.um),um:c.um||'',lb:c.lb||'',ob:c.ob||'',h1:c.h1||''});});
+  return {id:p.id,name:p.name||DEFAULTS.periodo,createdAt:p.createdAt,uv:typeof p.uv==='number'?p.uv:DEFAULTS.uv,ua:typeof p.ua==='number'?p.ua:DEFAULTS.ua,holdings,units,depts,catalog,values};
+}
+function v1ToFlat(raw){let cat=Array.isArray(raw.catalog)?raw.catalog:[];let values=raw.values||{};
+  if(raw.kpis&&typeof raw.kpis==='object'){Object.keys(raw.kpis).forEach(id=>{const o=raw.kpis[id]||{};if(!values[id])values[id]={meta:o.meta||'',resp:o.resp||'',fecha:o.fecha||'',res:o.res||'',ov:o.ov||'auto'};});}
+  return {name:raw.periodo,uv:raw.uv,ua:raw.ua,catalog:cat,values};}
+
+function normalize(raw){
+  if(raw&&Array.isArray(raw.periods)&&raw.periods.length){
+    const isRel=!!(raw.periods[0].units);
+    const periods=raw.periods.map(p=>ensureRel(isRel?p:flatToRel(p)));
+    let activeId=(raw.activeId&&periods.some(p=>p.id===raw.activeId))?raw.activeId:periods[periods.length-1].id;
+    return {version:3,periods,activeId,savedAt:raw.savedAt||null};
+  }
+  if(raw&&typeof raw==='object'&&(raw.catalog||raw.kpis||raw.periodo)){
+    const p=ensureRel(flatToRel(v1ToFlat(raw)));return {version:3,periods:[p],activeId:p.id,savedAt:raw.savedAt||null};
+  }
+  const s=buildSeed();const p=ensureRel(Object.assign({name:DEFAULTS.periodo,uv:DEFAULTS.uv,ua:DEFAULTS.ua},s));
+  return {version:3,periods:[p],activeId:p.id,savedAt:null};
+}
+
+let state=normalize(safeParse(localStorage.getItem(STORE_KEY)));
+let filters={holding:'',unit:'',depto:'',search:'',sem:''};
+let openEditId=null;
+
+function cur(){return state.periods.find(p=>p.id===state.activeId)||state.periods[0];}
+function unitsOf(h){return cur().units.filter(u=>u.holding===h);}
+function deptsOf(uid_){return cur().depts.filter(d=>d.unitId===uid_);}
+function kpisOf(deptId){return cur().catalog.filter(k=>k.deptId===deptId);}
+function deptById(id){return cur().depts.find(d=>d.id===id);}
+function unitById(id){return cur().units.find(u=>u.id===id);}
+function unitOfKpi(k){const d=deptById(k.deptId);return d?unitById(d.unitId):null;}
+function holdingOfKpi(k){const u=unitOfKpi(k);return u?u.holding:'—';}
+function kpisByHolding(h){return cur().catalog.filter(k=>holdingOfKpi(k)===h);}
+function kpisByUnit(uid_){return cur().catalog.filter(k=>{const d=deptById(k.deptId);return d&&d.unitId===uid_;});}
+
+let saveT=null;
+function persist(){state.savedAt=new Date().toISOString();
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}
+  const el=document.getElementById('savedAt');if(el)el.textContent='Último guardado: '+fmtDate(state.savedAt);}
+function persistDebounced(){clearTimeout(saveT);saveT=setTimeout(persist,350);}
+
+function parseNum(v){if(v===null||v===undefined)return NaN;v=String(v).replace(/[%$,\s]/g,'').replace(/x$/i,'');if(v==='')return NaN;return parseFloat(v);}
+function valOf(id){const c=cur();if(!c.values[id])c.values[id]={meta:'',resp:'',fecha:'',res:'',ov:'auto'};return c.values[id];}
+function compliance(k){const e=valOf(k.id);const m=parseNum(e.meta),r=parseNum(e.res);
+  if(isNaN(m)||isNaN(r))return null;if(k.dir==='mayor'){if(m===0)return null;return r/m;}else{if(r===0)return null;return m/r;}}
+function band(k){const p=cur();const e=valOf(k.id);if(e.ov&&e.ov!=='auto')return e.ov;
+  const c=compliance(k);if(c===null)return 'pendiente';if(c>=p.uv/100)return 'verde';if(c>=p.ua/100)return 'amarillo';return 'rojo';}
+function pct(c){return c===null?'—':Math.round(c*100)+'%';}
+function fmtDate(iso){if(!iso)return '—';const d=new Date(iso);return d.toLocaleString('es-MX',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function counts(list){const c={verde:0,amarillo:0,rojo:0,pendiente:0};list.forEach(k=>c[band(k)]++);return c;}
+function avgCompliance(list){const v=list.map(compliance).filter(x=>x!==null);if(!v.length)return null;return v.reduce((a,b)=>a+b,0)/v.length;}
+function bandFromAvg(a){const p=cur();return a===null?'pend':(a>=p.uv/100?'verde':(a>=p.ua/100?'amarillo':'rojo'));}
+function railHTML(c,total){const t=total||1;const seg=(n,cl)=>`<span class="${cl}" style="width:${(n/t*100)}%"></span>`;
+  return seg(c.verde,'v')+seg(c.amarillo,'a')+seg(c.rojo,'r')+seg(c.pendiente,'p');}
+function labelH1(v){return ({'verde':'Verde','amarillo':'Amarillo','rojo':'Rojo','verde-amarillo':'Verde-amarillo','amarillo-verde':'Amarillo-verde'})[v]||'—';}
+
+/* ---------- Tablero ---------- */
+function renderTablero(){
+  const p=cur();const all=p.catalog;const c=counts(all);
+  const withMeta=all.filter(k=>!isNaN(parseNum(valOf(k.id).meta))).length;
+  const evald=all.filter(k=>compliance(k)!==null).length;const avg=avgCompliance(all);
+  const isLatest=state.periods[state.periods.length-1].id===p.id;
+  const hb=document.getElementById('histBanner');
+  if(!isLatest){hb.classList.add('show');hb.innerHTML='Estás viendo un periodo anterior: <b style="margin-left:4px">'+esc(p.name)+'</b>. Los cambios aquí afectan solo a este periodo.';}
+  else hb.classList.remove('show');
+  document.getElementById('evalNote').textContent=`${esc(p.name)} · ${evald} de ${all.length} indicadores evaluados`;
+  document.getElementById('tiles').innerHTML=`
+    <div class="tile"><div class="lbl">KPIs totales</div><div class="val">${all.length}</div><div class="sub">${p.units.length} empresas · ${p.holdings.length} holdings</div></div>
+    <div class="tile"><div class="lbl">Con meta asignada</div><div class="val">${withMeta}</div><div class="sub">${all.length-withMeta} por definir</div></div>
+    <div class="tile"><div class="lbl">Evaluados</div><div class="val">${evald}</div><div class="sub">con resultado capturado</div></div>
+    <div class="tile"><div class="lbl">Cumplimiento prom.</div><div class="val">${avg===null?'—':Math.round(avg*100)+'%'}</div><div class="sub">de indicadores evaluados</div></div>`;
+  const semDef=[['verde','Verde','sem-verde'],['amarillo','Amarillo','sem-amarillo'],['rojo','Rojo','sem-rojo'],['pendiente','Pendiente','sem-pend']];
+  document.getElementById('semTiles').innerHTML=semDef.map(([k,l,cls])=>
+    `<button class="sem-tile ${cls}" data-jump="${k}"><div class="lbl"><i class="dot"></i>${l}</div><div class="val">${c[k]}</div></button>`).join('');
+  document.getElementById('overallRail').innerHTML=railHTML(c,all.length);
+
+  document.getElementById('holdGrid').innerHTML=p.holdings.map(h=>{
+    const list=kpisByHolding(h);const cc=counts(list);const a=avgCompliance(list);const b=bandFromAvg(a);
+    return `<div class="hold-card"><div class="hold-top">
+      <div><h3>${esc(h)}</h3><div class="cnt">${list.length} indicadores · ${unitsOf(h).length} empresas</div></div>
+      <div class="gauge">${a===null?'—':Math.round(a*100)+'%'}<small>Cumplimiento</small></div></div>
+      <div class="hold-rail"><div class="rail">${railHTML(cc,list.length)}</div></div>
+      <div style="margin-top:11px;display:flex;justify-content:space-between;align-items:center">
+        <span class="badge b-${b}">${SEM_LABEL[b==='pend'?'pendiente':b]}</span>
+        <span class="attn-meta"><b>${cc.verde}</b> V · <b>${cc.amarillo}</b> A · <b>${cc.rojo}</b> R · <b>${cc.pendiente}</b> P</span>
+      </div></div>`;}).join('');
+
+  document.querySelector('#uniTable tbody').innerHTML=p.units.map(u=>{
+    const list=kpisByUnit(u.id);const cc=counts(list);const a=avgCompliance(list);const b=bandFromAvg(a);
+    return `<tr><td><b>${esc(u.name)}</b></td><td>${esc(u.holding)}</td><td class="num">${list.length}</td>
+      <td><div class="mini-rail">${railHTML(cc,list.length)}</div></td>
+      <td class="num">${a===null?'—':Math.round(a*100)+'%'}</td>
+      <td class="num"><span class="badge b-${b}">${SEM_LABEL[b==='pend'?'pendiente':b]}</span></td></tr>`;}).join('');
+
+  const attn=all.filter(k=>{const bd=band(k);return bd==='rojo'||(bd==='pendiente'&&!isNaN(parseNum(valOf(k.id).meta)));})
+    .sort((x,y)=>(band(x)==='rojo'?0:1)-(band(y)==='rojo'?0:1));
+  const el=document.getElementById('attn');
+  if(!attn.length){el.innerHTML='<div class="empty">Sin focos rojos ni metas sin capturar. Todo en orden.</div>';return;}
+  el.innerHTML=attn.map(k=>{const e=valOf(k.id);const bd=band(k);const c2=compliance(k);const u=unitOfKpi(k);const d=deptById(k.deptId);
+    return `<div class="attn-row"><div class="stripe" style="background:${SEM_COLOR[bd]}"></div>
+      <div><div style="font-weight:600">${esc(k.n)} <span class="attn-meta">· ${d?esc(d.name):''}</span></div>
+      <div class="attn-meta">${u?esc(u.holding)+' · '+esc(u.name):''}${e.resp?' · Resp: <b>'+esc(e.resp)+'</b>':''}</div></div>
+      <div class="attn-right"><span class="badge b-${bd}">${SEM_LABEL[bd]}</span><br>${bd==='rojo'?'Cumpl. '+pct(c2):'Falta resultado'}${e.fecha?'<br>'+esc(e.fecha):''}</div></div>`;}).join('');
+}
+
+/* ---------- KPIs ---------- */
+function refreshFilterSelects(){
+  const p=cur();
+  const fh=document.getElementById('fHolding');fh.innerHTML='<option value="">Todos los holdings</option>'+p.holdings.map(h=>`<option value="${esc(h)}"${h===filters.holding?' selected':''}>${esc(h)}</option>`).join('');
+  let us=p.units.filter(u=>!filters.holding||u.holding===filters.holding);
+  const fu=document.getElementById('fUnidad');fu.innerHTML='<option value="">Todas las empresas</option>'+us.map(u=>`<option value="${u.id}"${u.id===filters.unit?' selected':''}>${esc(u.name)}</option>`).join('');
+  let ds=p.depts.filter(d=>(!filters.unit||d.unitId===filters.unit)&&(!filters.holding||(unitById(d.unitId)||{}).holding===filters.holding));
+  const fd=document.getElementById('fDepto');fd.innerHTML='<option value="">Todos los departamentos</option>'+ds.map(d=>{const u=unitById(d.unitId);return `<option value="${d.id}"${d.id===filters.depto?' selected':''}>${esc(d.name)}${u?' · '+esc(u.name):''}</option>`;}).join('');
+}
+function deptSelectHTML(sel){let h='<select data-e="deptId">';cur().holdings.forEach(hd=>{unitsOf(hd).forEach(u=>{const ds=deptsOf(u.id);if(ds.length){h+=`<optgroup label="${esc(hd)} · ${esc(u.name)}">`;ds.forEach(d=>{h+=`<option value="${d.id}"${d.id===sel?' selected':''}>${esc(d.name)}</option>`;});h+='</optgroup>';}});});h+='</select>';return h;}
+function editPanelHTML(k){
+  const tipoOpts=TIPOS.map(t=>`<option value="${esc(t)}"${t===k.tipo?' selected':''}>${esc(t)}</option>`).join('');
+  const dirOpts=`<option value="mayor"${k.dir==='mayor'?' selected':''}>Mayor mejor</option><option value="menor"${k.dir==='menor'?' selected':''}>Menor mejor</option>`;
+  const h1Opts=H1_OPTS.map(([v,l])=>`<option value="${v}"${v===(k.h1||'')?' selected':''}>${l}</option>`).join('');
+  return `<div class="kpi-edit">
+    <span class="eyebrow">Editar concepto y métrica</span>
+    <div class="erow"><label>Nombre del indicador</label><input data-e="n" type="text" value="${esc(k.n)}"></div>
+    <div class="erow"><label>Definición / Fórmula</label><textarea data-e="f">${esc(k.f)}</textarea></div>
+    <div class="edit-grid">
+      <div><label>Tipo de métrica</label><select data-e="tipo">${tipoOpts}</select></div>
+      <div><label>Unidad de medida</label><input data-e="um" type="text" value="${esc(k.um)}" placeholder="%, x, MXN, días…"></div>
+      <div><label>Dirección</label><select data-e="dir">${dirOpts}</select></div>
+    </div>
+    <div class="edit-grid">
+      <div><label>Departamento</label>${deptSelectHTML(k.deptId)}</div>
+      <div><label>Línea base</label><input data-e="lb" type="text" value="${esc(k.lb)}"></div>
+      <div><label>Objetivo sugerido</label><input data-e="ob" type="text" value="${esc(k.ob)}"></div>
+    </div>
+    <div class="edit-grid">
+      <div><label>Semáforo cierre H1</label><select data-e="h1">${h1Opts}</select></div>
+    </div>
+    <div class="ep-actions">
+      <button class="btn-save" data-act="save">Guardar cambios</button>
+      <button class="btn-cancel" data-act="cancel">Cancelar</button>
+      <button class="btn-del" data-act="del">Eliminar indicador</button>
+    </div></div>`;
+}
+function kpiCardHTML(k){
+  const e=valOf(k.id);const bd=band(k);const c=compliance(k);const editing=openEditId===k.id;const d=deptById(k.deptId);const u=unitOfKpi(k);
+  const fillW=c===null?0:Math.min(c*100,130)/130*100;const goalLeft=100/130*100;
+  return `<div class="kpi k-${bd}${editing?' editing':''}" data-id="${k.id}">
+    <div class="kpi-head">
+      <div><div class="who">${u?esc(u.name):''}${d?' · '+esc(d.name):''}</div><h4>${esc(k.n)}</h4><div class="formula">${esc(k.f)}</div></div>
+      <div class="hr"><span class="badge b-${bd}">${SEM_LABEL[bd]}</span><button class="icon-btn" data-act="edit">${editing?'Cerrar':'Editar'}</button></div>
+    </div>
+    <div class="kpi-refs"><span>Tipo: <b>${esc(k.tipo)}</b></span><span>Unidad: <b>${esc(k.um||'—')}</b></span><span>Línea base: <b>${esc(k.lb||'—')}</b></span><span>Objetivo: <b>${esc(k.ob||'—')}</b></span><span>Cierre H1: <b>${labelH1(k.h1)}</b></span></div>
+    <div class="kpi-grid">
+      <div class="field"><label>Meta ${esc(cur().name)}</label><input class="in-meta" data-f="meta" type="text" value="${esc(e.meta)}" placeholder="—"></div>
+      <div class="field"><label>Responsable</label><input data-f="resp" type="text" value="${esc(e.resp)}" placeholder="Nombre"></div>
+      <div class="field"><label>Fecha compromiso</label><input data-f="fecha" type="text" value="${esc(e.fecha)}" placeholder="31-jul-2026"></div>
+      <div class="field"><label>Resultado al corte</label><input class="in-res" data-f="res" type="text" value="${esc(e.res)}" placeholder="—"></div>
+    </div>
+    <div class="kpi-foot">
+      <div class="meter"><div class="meter-bar"><i style="width:${fillW}%;background:${SEM_COLOR[bd]}"></i><div class="goal" style="left:${goalLeft}%"></div></div>
+        <div class="meter-num"><span>Cumplimiento</span><b>${pct(c)}</b></div></div>
+      <div class="ov"><label>Semáforo</label>
+        <select data-f="ov"><option value="auto"${e.ov==='auto'?' selected':''}>Automático</option><option value="verde"${e.ov==='verde'?' selected':''}>Verde</option><option value="amarillo"${e.ov==='amarillo'?' selected':''}>Amarillo</option><option value="rojo"${e.ov==='rojo'?' selected':''}>Rojo</option></select>
+        ${e.ov&&e.ov!=='auto'?'<span class="ovflag">manual</span>':''}</div>
+    </div>
+    ${editing?editPanelHTML(k):''}
+  </div>`;
+}
+function renderKPIs(){
+  refreshFilterSelects();
+  const p=cur();const q=(filters.search||'').toLowerCase();const fsem=filters.sem;const cont=document.getElementById('kpiList');
+  let html='';let any=false;
+  p.holdings.forEach(h=>{
+    if(filters.holding&&h!==filters.holding)return;
+    const units=unitsOf(h).filter(u=>!filters.unit||u.id===filters.unit);
+    let hHtml='';
+    units.forEach(u=>{
+      const depts=deptsOf(u.id).filter(d=>!filters.depto||d.id===filters.depto);
+      let uHtml='';
+      depts.forEach(d=>{
+        const kpis=kpisOf(d.id);
+        const shown=kpis.filter(k=>{if(fsem&&band(k)!==fsem)return false;
+          if(q){const e=valOf(k.id);if(!((k.n||'').toLowerCase().includes(q)||(e.resp||'').toLowerCase().includes(q)))return false;}return true;});
+        const filtering=fsem||q;if(filtering&&!shown.length)return;
+        const cnt=kpis.length;
+        uHtml+=`<div class="dept-head"><h5>${esc(d.name)}</h5><span class="estr-count${cnt>=5?' full':''}">${cnt}/5</span><span class="gline"></span><button class="mini-btn" data-addk="${d.id}"${cnt>=5?' disabled':''}>+ indicador</button></div>`;
+        uHtml+= shown.length?shown.map(kpiCardHTML).join(''):'<div class="empty" style="padding:14px">Sin indicadores aún. Usa “+ indicador”.</div>';
+      });
+      if(uHtml){hHtml+=`<div class="unit-head"><h4>${esc(u.name)}</h4><span class="ucount">${esc(u.holding)}</span></div>`+uHtml;any=true;}
+    });
+    if(hHtml)html+=`<div class="group-head"><h3>${esc(h)}</h3><span class="gline"></span></div>`+hHtml;
+  });
+  cont.innerHTML=any?html:'<div class="empty">Nada que mostrar con los filtros actuales.</div>';
+  if(openEditId){const card=cont.querySelector(`.kpi[data-id="${openEditId}"]`);if(card)card.scrollIntoView({behavior:'smooth',block:'center'});}
+}
+
+/* ---------- Estructura ---------- */
+function renderEstructura(){
+  const p=cur();const c=document.getElementById('estrList');
+  c.innerHTML=p.holdings.map(h=>{
+    const units=unitsOf(h);
+    const unitsHtml=units.map(u=>{
+      const depts=deptsOf(u.id);
+      const deptsHtml=depts.map(d=>{const cnt=kpisOf(d.id).length;
+        return `<div class="estr-drow"><input class="dname" data-dname data-did="${d.id}" value="${esc(d.name)}">
+          <span class="estr-count${cnt>=5?' full':''}">${cnt}/5</span>
+          <button class="mini-btn x" data-deld="${d.id}">Eliminar</button></div>`;}).join('');
+      return `<div class="estr-unit"><div class="estr-urow">
+          <input class="uname" data-uname data-uid="${u.id}" value="${esc(u.name)}">
+          <span class="estr-count">${depts.length} deptos · ${kpisByUnit(u.id).length} KPIs</span>
+          <button class="mini-btn x" data-delu="${u.id}">Eliminar empresa</button></div>
+          <div class="estr-deps">${deptsHtml}<button class="add-link" data-addd="${u.id}">+ Agregar departamento</button></div></div>`;
+    }).join('');
+    return `<div class="estr-holding"><div class="estr-hhead">
+        <input data-hname data-h="${esc(h)}" value="${esc(h)}">
+        <span class="estr-count">${units.length} empresas</span>
+        <span style="flex:1"></span>
+        <button class="mini-btn x" data-delh="${esc(h)}"${p.holdings.length<2?' disabled':''}>Eliminar holding</button></div>
+        ${unitsHtml}
+        <div style="padding:12px 16px"><button class="add-link" data-addu="${esc(h)}">+ Agregar empresa</button></div></div>`;
+  }).join('');
+}
+
+/* ---------- Tabs ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+b.dataset.tab).classList.add('active');
+  if(b.dataset.tab==='tablero')renderTablero();if(b.dataset.tab==='kpis')renderKPIs();if(b.dataset.tab==='estructura')renderEstructura();
+}));
+function goTab(t){document.querySelector(`nav.tabs button[data-tab="${t}"]`).click();}
+
+/* ---------- Capture + edit ---------- */
+function handleFieldChange(e){
+  const f=e.target.dataset.f;if(!f)return;const card=e.target.closest('.kpi');if(!card)return;const id=card.dataset.id;
+  valOf(id)[f]=e.target.value;persistDebounced();
+  const k=cur().catalog.find(x=>x.id===id);if(!k)return;const bd=band(k);const c=compliance(k);
+  card.className='kpi k-'+bd+(openEditId===id?' editing':'');
+  const bar=card.querySelector('.meter-bar i');const fillW=c===null?0:Math.min(c*100,130)/130*100;
+  if(bar){bar.style.width=fillW+'%';bar.style.background=SEM_COLOR[bd];}
+  const mn=card.querySelector('.meter-num b');if(mn)mn.textContent=pct(c);
+  const bdg=card.querySelector('.kpi-head .badge');if(bdg){bdg.className='badge b-'+bd;bdg.textContent=SEM_LABEL[bd];}
+  const ovSel=card.querySelector('select[data-f="ov"]');let flag=card.querySelector('.ov .ovflag');
+  if(ovSel){if(ovSel.value!=='auto'&&!flag){const s=document.createElement('span');s.className='ovflag';s.textContent='manual';card.querySelector('.ov').appendChild(s);}
+    if(ovSel.value==='auto'&&flag)flag.remove();}
+}
+const kpiList=document.getElementById('kpiList');
+kpiList.addEventListener('input',handleFieldChange);
+kpiList.addEventListener('change',e=>{if(e.target.dataset.f)handleFieldChange(e);});
+kpiList.addEventListener('click',e=>{
+  const addk=e.target.closest('[data-addk]');
+  if(addk){const did=addk.dataset.addk;if(kpisOf(did).length>=5){toast('Máximo 5 indicadores por departamento');return;}
+    const id=uid('K');cur().catalog.push({id,deptId:did,n:'Nuevo indicador',f:'',dir:'mayor',tipo:'Porcentaje',um:'%',lb:'n/d',ob:'',h1:''});
+    valOf(id);openEditId=id;persist();renderKPIs();toast('Indicador agregado · edítalo abajo');return;}
+  const btn=e.target.closest('[data-act]');if(!btn)return;const card=btn.closest('.kpi');if(!card)return;const id=card.dataset.id;const act=btn.dataset.act;
+  if(act==='edit'){openEditId=openEditId===id?null:id;renderKPIs();}
+  else if(act==='cancel'){openEditId=null;renderKPIs();}
+  else if(act==='save'){const k=cur().catalog.find(x=>x.id===id);
+    card.querySelectorAll('[data-e]').forEach(inp=>{let v=inp.value;if(inp.dataset.e==='n'&&!v.trim())v=k.n;k[inp.dataset.e]=v;});
+    openEditId=null;persist();renderKPIs();renderTablero();toast('Concepto actualizado');}
+  else if(act==='del'){const k=cur().catalog.find(x=>x.id===id);
+    if(!confirm('Eliminar el indicador “'+k.n+'”?'))return;
+    cur().catalog=cur().catalog.filter(x=>x.id!==id);delete cur().values[id];openEditId=null;persist();renderKPIs();renderTablero();toast('Indicador eliminado');}
+});
+
+/* ---------- Estructura events ---------- */
+const estrList=document.getElementById('estrList');
+estrList.addEventListener('input',e=>{const t=e.target;
+  if(t.hasAttribute('data-hname')){const old=t.dataset.h,nw=t.value;if(nw){cur().holdings=cur().holdings.map(x=>x===old?nw:x);cur().units.forEach(u=>{if(u.holding===old)u.holding=nw;});t.dataset.h=nw;persistDebounced();}}
+  else if(t.hasAttribute('data-uname')){const u=unitById(t.dataset.uid);if(u){u.name=t.value;persistDebounced();}}
+  else if(t.hasAttribute('data-dname')){const d=deptById(t.dataset.did);if(d){d.name=t.value;persistDebounced();}}
+});
+estrList.addEventListener('change',e=>{const t=e.target;
+  if(t.hasAttribute('data-hname')||t.hasAttribute('data-uname')||t.hasAttribute('data-dname')){persist();renderTablero();refreshFilterSelects();}});
+estrList.addEventListener('click',e=>{
+  const p=cur();const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.addu!==undefined&&b.hasAttribute('data-addu')){const h=b.dataset.addu;const id=uid('U');p.units.push({id,holding:h,name:'Nueva empresa'});const did=uid('D');p.depts.push({id:did,unitId:id,name:'Dirección'});persist();renderEstructura();renderTablero();toast('Empresa agregada');}
+  else if(b.hasAttribute('data-addd')){const uid_=b.dataset.addd;p.depts.push({id:uid('D'),unitId:uid_,name:'Nuevo departamento'});persist();renderEstructura();toast('Departamento agregado');}
+  else if(b.hasAttribute('data-delh')){const h=b.dataset.delh;if(p.holdings.length<2)return;
+    if(!confirm('Eliminar el holding “'+h+'” con sus empresas, departamentos e indicadores?'))return;
+    const us=unitsOf(h).map(u=>u.id);const ds=p.depts.filter(d=>us.includes(d.unitId)).map(d=>d.id);
+    p.catalog=p.catalog.filter(k=>!ds.includes(k.deptId));ds.forEach(id=>{delete p.values[id];});
+    p.catalog.forEach(k=>{});p.depts=p.depts.filter(d=>!us.includes(d.unitId));p.units=p.units.filter(u=>u.holding!==h);p.holdings=p.holdings.filter(x=>x!==h);
+    cleanupValues();persist();renderEstructura();renderTablero();toast('Holding eliminado');}
+  else if(b.hasAttribute('data-delu')){const id=b.dataset.delu;const u=unitById(id);
+    if(!confirm('Eliminar la empresa “'+(u?u.name:'')+'” con sus departamentos e indicadores?'))return;
+    const ds=deptsOf(id).map(d=>d.id);p.catalog=p.catalog.filter(k=>!ds.includes(k.deptId));p.depts=p.depts.filter(d=>d.unitId!==id);p.units=p.units.filter(x=>x.id!==id);
+    cleanupValues();persist();renderEstructura();renderTablero();toast('Empresa eliminada');}
+  else if(b.hasAttribute('data-deld')){const id=b.dataset.deld;const d=deptById(id);
+    if(!confirm('Eliminar el departamento “'+(d?d.name:'')+'” y sus indicadores?'))return;
+    p.catalog=p.catalog.filter(k=>k.deptId!==id);p.depts=p.depts.filter(x=>x.id!==id);
+    cleanupValues();persist();renderEstructura();renderTablero();toast('Departamento eliminado');}
+});
+function cleanupValues(){const p=cur();const kids=p.catalog.map(k=>k.id);Object.keys(p.values).forEach(id=>{if(!kids.includes(id))delete p.values[id];});}
+document.getElementById('btnAddHolding').addEventListener('click',()=>{cur().holdings.push('Nuevo holding');persist();renderEstructura();toast('Holding agregado');});
+
+/* ---------- Filters ---------- */
+document.getElementById('fHolding').addEventListener('change',e=>{filters.holding=e.target.value;filters.unit='';filters.depto='';renderKPIs();});
+document.getElementById('fUnidad').addEventListener('change',e=>{filters.unit=e.target.value;filters.depto='';renderKPIs();});
+document.getElementById('fDepto').addEventListener('change',e=>{filters.depto=e.target.value;renderKPIs();});
+document.getElementById('fSearch').addEventListener('input',e=>{filters.search=e.target.value;renderKPIs();});
+document.querySelectorAll('.chip[data-sem]').forEach(ch=>ch.addEventListener('click',()=>{const s=ch.dataset.sem;
+  if(filters.sem===s){filters.sem='';ch.classList.remove('on');}else{filters.sem=s;document.querySelectorAll('.chip[data-sem]').forEach(x=>x.classList.remove('on'));ch.classList.add('on');}renderKPIs();}));
+document.getElementById('semTiles').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;
+  filters={holding:'',unit:'',depto:'',search:'',sem:b.dataset.jump};
+  document.querySelectorAll('.chip[data-sem]').forEach(x=>x.classList.toggle('on',x.dataset.sem===b.dataset.jump));goTab('kpis');});
+
+/* ---------- Periodos ---------- */
+function nextPeriodName(name){const m=/Q([1-4])\s*(\d{4})/i.exec(name||'');if(m){let q=+m[1]+1,y=+m[2];if(q>4){q=1;y++;}return 'Q'+q+' '+y;}
+  const m2=/(\d{4})/.exec(name||'');if(m2)return 'Periodo '+(+m2[1]+1);return 'Nuevo periodo';}
+function renderPeriodSelect(){document.getElementById('periodSel').innerHTML=state.periods.map(p=>`<option value="${p.id}"${p.id===state.activeId?' selected':''}>${esc(p.name)}</option>`).join('');}
+function renderPeriodsAdmin(){const c=document.getElementById('periodsAdmin');if(!c)return;document.getElementById('periodName').value=cur().name;
+  c.innerHTML=state.periods.map(p=>{const active=p.id===state.activeId;
+    return `<div class="padmin-row"><span><b>${esc(p.name)}</b>${active?' <span class="badge b-verde" style="margin-left:6px">Activo</span>':''}
+      <span class="pi">Creado: ${fmtDate(p.createdAt)} · ${p.units.length} empresas · ${p.catalog.length} indicadores · umbrales ${p.uv}% / ${p.ua}%</span></span>
+      <span style="display:flex;gap:8px">${active?'':`<button class="pbtn" data-pact="switch" data-pid="${p.id}">Ver</button>`}
+      <button class="pbtn warn" data-pact="del" data-pid="${p.id}"${state.periods.length<2?' disabled':''}>Eliminar</button></span></div>`;}).join('');}
+function switchPeriod(id){if(!state.periods.some(p=>p.id===id))return;state.activeId=id;openEditId=null;persist();renderAll();}
+document.getElementById('periodSel').addEventListener('change',e=>switchPeriod(e.target.value));
+document.getElementById('btnNewPeriod').addEventListener('click',()=>{const base=cur();
+  let name=prompt('Nombre del nuevo periodo:',nextPeriodName(base.name));if(name===null)return;name=name.trim()||nextPeriodName(base.name);
+  const copy=confirm('¿Copiar metas, responsables y fechas del periodo actual como punto de partida?\n\nAceptar = copiar metas (resultados en blanco)\nCancelar = empezar en blanco');
+  const np={id:uid('P'),name,createdAt:new Date().toISOString(),uv:base.uv,ua:base.ua,holdings:clone(base.holdings),units:clone(base.units),depts:clone(base.depts),catalog:clone(base.catalog),values:{}};
+  np.catalog.forEach(k=>{if(copy){const v=base.values[k.id]||{};np.values[k.id]={meta:v.meta||'',resp:v.resp||'',fecha:v.fecha||'',res:'',ov:'auto'};}else np.values[k.id]={meta:'',resp:'',fecha:'',res:'',ov:'auto'};});
+  state.periods.push(np);state.activeId=np.id;openEditId=null;filters={holding:'',unit:'',depto:'',search:'',sem:''};
+  document.querySelectorAll('.chip[data-sem]').forEach(x=>x.classList.remove('on'));persist();renderAll();toast('Periodo “'+name+'” creado');});
+document.getElementById('periodName').addEventListener('input',e=>{cur().name=e.target.value||cur().name;persistDebounced();renderPeriodSelect();renderPeriodsAdmin();});
+document.getElementById('periodsAdmin').addEventListener('click',e=>{const b=e.target.closest('[data-pact]');if(!b)return;const id=b.dataset.pid;
+  if(b.dataset.pact==='switch'){switchPeriod(id);goTab('tablero');}
+  else if(b.dataset.pact==='del'){if(state.periods.length<2)return;const p=state.periods.find(x=>x.id===id);
+    if(!confirm('Eliminar el periodo “'+p.name+'” y todos sus datos?'))return;state.periods=state.periods.filter(x=>x.id!==id);
+    if(state.activeId===id)state.activeId=state.periods[state.periods.length-1].id;openEditId=null;persist();renderAll();toast('Periodo eliminado');}});
+
+function syncParams(){const p=cur();document.getElementById('uvInput').value=p.uv;document.getElementById('uaInput').value=p.ua;
+  document.getElementById('savedAt').textContent='Último guardado: '+fmtDate(state.savedAt);}
+document.getElementById('uvInput').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){cur().uv=v;persistDebounced();renderTablero();renderKPIs();}});
+document.getElementById('uaInput').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){cur().ua=v;persistDebounced();renderTablero();renderKPIs();}});
+
+function renderAll(){syncParams();renderPeriodSelect();renderPeriodsAdmin();renderTablero();renderKPIs();renderEstructura();}
+
+function doExport(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='Cumplimiento_ZH_'+(cur().name||'').replace(/\s+/g,'_')+'.json';a.click();toast('Respaldo exportado');}
+function doImport(){document.getElementById('fileImport').click();}
+document.getElementById('fileImport').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{const p=safeParse(rd.result);if(!p){toast('Archivo inválido');return;}state=normalize(p);openEditId=null;persist();renderAll();toast('Respaldo importado');};
+  rd.readAsText(f);e.target.value='';});
+function doReset(){if(!confirm('Esto borra todos los periodos y restaura la estructura original de rentabilidad (8 unidades en tres capas más el control corporativo) en un solo periodo. ¿Continuar?'))return;
+  localStorage.removeItem(STORE_KEY);state=normalize(null);openEditId=null;filters={holding:'',unit:'',depto:'',search:'',sem:''};
+  document.querySelectorAll('.chip[data-sem]').forEach(x=>x.classList.remove('on'));persist();renderAll();toast('Sistema restaurado');}
+document.getElementById('btnExport').onclick=doExport;document.getElementById('btnExport2').onclick=doExport;
+document.getElementById('btnImport').onclick=doImport;document.getElementById('btnImport2').onclick=doImport;
+document.getElementById('btnReset').onclick=doReset;document.getElementById('btnReset2').onclick=doReset;
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900);}
+
+renderAll();
+</script>
+</body>
+</html>
